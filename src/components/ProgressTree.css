@@ -1,0 +1,110 @@
+/* Fills the overlay; the drawing scales to fit the window */
+.progress-tree {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% - var(--progress-bottom-h));
+}
+
+/* ----- Headings ----- */
+.tree-header text,
+.tree-titles-heading {
+  text-anchor: middle;
+  fill: var(--text);
+}
+
+.tree-chapter-number {
+  font-family: var(--font-body);
+  font-size: 17px;
+}
+
+.tree-chapter-title {
+  font-family: var(--font-title);
+  font-size: 23px;
+}
+
+.tree-titles-heading {
+  font-family: var(--font-body);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
+
+.tree-divider {
+  stroke: var(--progress-pink);
+  stroke-width: 1.2;
+  opacity: 0.85;
+}
+
+/* ----- Lines ----- */
+.tree-edge {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tree-edge--taken {
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+
+.tree-edge--locked {
+  stroke: var(--progress-pink);
+  stroke-width: 2.5;
+  stroke-dasharray: 0.1 8; /* round dots */
+}
+
+/* ----- Nodes ----- */
+.tree-node--visited {
+  fill: var(--text);
+}
+
+.tree-node--locked {
+  fill: var(--progress-pink);
+}
+
+.tree-node.is-visited {
+  cursor: default;
+}
+
+.tree-node.is-restartable {
+  cursor: pointer;
+}
+
+.tree-hover-ring {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+
+/* ----- [TITLES] column ----- */
+.tree-locked-text {
+  font-family: var(--font-title);
+  font-size: 22px;
+  fill: var(--ui-red);
+  text-anchor: middle;
+}
+
+.tree-locked path {
+  fill: var(--ui-red);
+}
+
+.tree-title-box {
+  fill: #fff;
+  stroke: var(--ui-red);
+  stroke-width: 1.5;
+}
+
+/* notch: white diamond with a red outline, overlapping the edge */
+.tree-title-notch {
+  fill: #fff;
+  stroke: var(--ui-red);
+  stroke-width: 1.5;
+}
+
+.tree-title-tag text {
+  font-family: var(--font-title);
+  font-size: 21px;
+  fill: var(--ui-red);
+  text-anchor: middle;
+}

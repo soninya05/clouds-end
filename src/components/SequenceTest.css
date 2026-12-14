@@ -1,0 +1,50 @@
+/* The transformation test, in the center of the ring */
+.sequence-test {
+  width: min(360px, 70%);
+  padding: 24px;
+  background: rgba(25, 43, 33, 0.88);
+  border: 1.5px solid var(--ui-red);
+  animation: lineIn 0.5s var(--ease) both;
+}
+
+.sequence-target {
+  margin: 0 0 18px;
+  font-size: 28px;
+  letter-spacing: 0.3em;
+  text-align: center;
+  color: #fff;
+}
+
+.sequence-target span {
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.sequence-target .done {
+  opacity: 0.35;
+  color: var(--ui-khaki);
+}
+
+.sequence-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.sequence-button {
+  aspect-ratio: 1;
+  font-size: 24px;
+  color: #fff;
+  border: 1.5px solid var(--ui-red);
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), transform 0.2s var(--ease);
+}
+
+.sequence-button:hover,
+.sequence-button:focus-visible {
+  background: #fff;
+  color: var(--ui-red);
+  outline: none;
+}
+
+.sequence-button:active {
+  transform: scale(0.94);
+}

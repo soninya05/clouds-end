@@ -1,0 +1,14 @@
+# ---- Rebuilt automatically, never share ----
+node_modules/
+dist/
+
+# ---- Mac system files ----
+.DS_Store
+
+# ---- Working files (kept on your computer, not published) ----
+# The game uses the copies in public/assets instead.
+background-art/
+character-art-rings/
+Dialogue_filled.numbers
+UI-Guide.png
+CLOUDSEND-type.png

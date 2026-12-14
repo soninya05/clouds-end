@@ -1,0 +1,204 @@
+/* Blurred overlay on top of the Story screen (same look as Progress) */
+.characters-overlay {
+  position: fixed;
+  inset: 0 0 0 var(--sidebar-w); /* the side bar stays visible */
+  z-index: 30;
+  display: grid;
+  grid-template-columns: minmax(210px, 0.8fr) auto minmax(280px, 1fr);
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  column-gap: 24px;
+  padding: 70px 40px 40px 32px;
+  /* same see-through, blurred look as the Progress overlay */
+  background-color: rgba(14, 14, 14, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+}
+
+/* ----- Left: legend ----- */
+.characters-legend {
+  justify-self: start;
+}
+
+/* ----- Center: rings ----- */
+.characters-stage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.char-ring-area {
+  position: relative;
+  width: min(68vh, 36vw);
+  aspect-ratio: 1;
+}
+
+.char-ring-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ring-backdrop circle,
+.ring-backdrop line {
+  fill: none;
+  stroke: var(--progress-pink);
+  stroke-width: 2;
+}
+
+.char-ring-svg .status-ring line {
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: none;
+}
+
+/* Design placeholder sits in the middle of the ring */
+.char-design {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.char-design-placeholder {
+  width: 22%;
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: rgba(20, 18, 16, 0.8);
+  opacity: 0.9;
+}
+
+.char-locked {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 30px;
+  letter-spacing: 0.08em;
+  color: var(--progress-pink);
+}
+
+/* Sliding animation when switching characters */
+.char-slide {
+  animation: 0.45s ease-out both;
+}
+.char-slide--next {
+  animation-name: slideFromRight;
+}
+.char-slide--prev {
+  animation-name: slideFromLeft;
+}
+@keyframes slideFromRight {
+  from { opacity: 0; transform: translateX(40px); }
+}
+@keyframes slideFromLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+}
+
+/* Arrows */
+.char-arrow {
+  width: 26px;
+  height: 130px;
+  flex-shrink: 0;
+}
+
+.char-arrow svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.char-arrow polyline {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.char-arrow:hover polyline {
+  stroke: var(--progress-pink);
+}
+
+.char-arrow:disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+
+.char-arrow:disabled:hover polyline {
+  stroke: var(--text);
+}
+
+/* ----- Right: name and text ----- */
+.char-info {
+  align-self: start;
+  margin-top: 10vh;
+  max-width: 380px;
+  min-width: 0;
+  color: var(--text);
+}
+
+.char-name {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: normal;
+  font-size: 46px;
+  line-height: 1;
+}
+
+.char-epithet {
+  margin: 4px 0 0;
+  font-family: var(--font-title);
+  font-size: 30px;
+  line-height: 1.05;
+}
+
+.char-heading {
+  margin: 40px 0 16px;
+  font-family: var(--font-body);
+  font-weight: normal;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.char-text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.15;
+}
+
+.char-text--locked {
+  margin-top: 24px;
+  opacity: 0.7;
+}
+
+/* ----- Bottom: tabs ----- */
+.char-tabs {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: flex;
+  gap: 10px;
+}
+
+.char-tab {
+  width: 72px;
+  height: 14px;
+  border-bottom: 1.5px solid var(--text);
+  opacity: 0.85;
+}
+
+.char-tab.is-current {
+  border-bottom: 3px solid var(--progress-pink);
+  opacity: 1;
+}
+
+.char-tab:hover {
+  opacity: 1;
+}
+

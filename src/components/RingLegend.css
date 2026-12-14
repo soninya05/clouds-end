@@ -1,0 +1,36 @@
+.ring-legend {
+  width: 230px;
+}
+
+.legend-row {
+  padding: 18px 24px 16px;
+}
+
+.legend-row p {
+  margin: 0 0 10px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.legend-pair {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.legend-example {
+  width: 78px;
+  height: 78px;
+  overflow: visible;
+}
+
+.legend-example circle,
+.legend-example line,
+.legend-example .status-ring line {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 9;
+  opacity: 0.85;
+}

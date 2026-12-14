@@ -1,0 +1,149 @@
+/* The ring sits in the middle of the screen, sized to the window height */
+.ring-frame {
+  position: relative;
+  width: min(92vh, 60vw);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-arcs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 0.15;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.ring-title {
+  position: absolute;
+  top: 3%;
+  z-index: 2;
+  font-family: var(--font-title);
+  font-weight: 500;
+  font-size: clamp(22px, 3.2vh, 36px);
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+/* Big pale ring */
+.ring-outer {
+  width: 92%;
+  height: 92%;
+  border-radius: 50%;
+  background: var(--ring-outer);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Inner disc, where the scene's events are shown */
+.ring-inner {
+  width: 69%;
+  height: 69%;
+  border-radius: 50%;
+  background: var(--ring-inner);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-characters {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Each character's box; rings may overlap their neighbors */
+.ring-character {
+  flex: 0 0 auto;
+  width: 56%;
+  aspect-ratio: 1;
+}
+
+.ring-characters--1 .ring-character {
+  width: 80%;
+}
+
+.ring-characters--2 .ring-character + .ring-character,
+.ring-characters--3 .ring-character + .ring-character {
+  margin-left: -18%;
+}
+
+.ring-characters--3 .ring-character {
+  width: 50%;
+}
+
+/* ----- Ring illustration (settings with art) ----- */
+/* The art fills the screen top to bottom, so its flat cutoffs sit
+   at the screen edges. (The ring frame is centered vertically on
+   the screen, so 100vh tall here = edge to edge.) */
+.ring-art {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 100vh;
+  aspect-ratio: 2996 / 2360;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.ring-art-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The ring itself turns very slowly, forever, so the screen never
+   feels completely still. RING_SPIN: change 240s to make it faster
+   (smaller number) or slower (bigger number).
+   It's trimmed to a perfect circle (the mask) so the art's flat
+   top and bottom edges never rotate into view. */
+.ring-art-spin {
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 98.5%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 98.5%, transparent 100%);
+  animation:
+    fadeIn 0.2s ease-out both,
+    ringSpin 240s linear infinite;
+}
+
+@keyframes ringSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-art-spin {
+    animation: fadeIn 0.2s ease-out both;
+  }
+}
+
+.ring-art-detail {
+  animation: fadeIn 1s ease-out both;
+}
+
+/* Hide the plain placeholder ring when art is shown */
+.ring-frame.has-art .ring-outer,
+.ring-frame.has-art .ring-inner {
+  background: transparent;
+}
+
+/* keep characters above the art */
+.ring-frame.has-art .ring-outer {
+  position: relative;
+}
+
+/* No thin arcs on scenes with ring art */
+.ring-frame.has-art .ring-arcs {
+  display: none;
+}

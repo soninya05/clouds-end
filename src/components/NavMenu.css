@@ -1,0 +1,54 @@
+/* Top of the left side bar */
+.nav-menu {
+  position: fixed;
+  top: 11.5vh;
+  left: 0;
+  z-index: 40;
+  width: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-link {
+  position: relative;
+  width: 100%;
+  padding: 6px 0 6px 18px;
+  text-align: left;
+  overflow: hidden;
+}
+
+/* White block that slides in from the left on hover */
+.nav-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+
+.nav-link-label {
+  position: relative;
+  font-family: var(--font-title);
+  font-size: clamp(26px, 2.6vh, 36px);
+  letter-spacing: 0.01em;
+  color: var(--ui-khaki);
+  transition: color 0.3s var(--ease);
+}
+
+.nav-link:hover::before,
+.nav-link:focus-visible::before,
+.nav-link.is-active::before {
+  transform: scaleX(1);
+}
+
+.nav-link:hover .nav-link-label,
+.nav-link:focus-visible .nav-link-label,
+.nav-link.is-active .nav-link-label {
+  color: var(--ui-ink);
+}
+
+.nav-link:focus-visible {
+  outline: none;
+}

@@ -1,0 +1,18 @@
+/* Fills the stage (between the side bar and the dialog panel),
+   cut to the stage shape defined in App.jsx */
+.background {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: var(--sidebar-w);
+  right: var(--panel-w);
+  z-index: 0;
+  clip-path: url(#stage-shape);
+}
+
+.background-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

@@ -1,0 +1,44 @@
+/* Right-hand column on the dark green page */
+.dialog-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--panel-w);
+  z-index: 5;
+  padding: 4.5vh 22px 3.5vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ui-ink);
+}
+
+.dialog-heading {
+  margin: 0 0 3vh;
+  font-family: var(--font-title);
+  font-weight: normal;
+  font-size: clamp(30px, 3.2vh, 42px);
+  text-align: center;
+  color: var(--ui-red);
+}
+
+.dialog-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 4px 12px;
+  scrollbar-width: none; /* hidden scrollbar; still scrolls */
+}
+
+.dialog-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.dialog-hint {
+  margin: 12px 0 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--ui-teal);
+  animation: pulse 2.2s ease-in-out infinite;
+}

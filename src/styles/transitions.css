@@ -1,0 +1,42 @@
+/* ============================================================
+   TRANSITIONS
+   Fades used for lines, titles, scenes and backgrounds.
+   ============================================================ */
+
+/* New lines, titles, buttons */
+.fade-in {
+  animation: fadeIn 0.2s ease-out both;
+}
+
+/* Background crossfade between scenes */
+.bg-fade-in {
+  animation: fadeIn 1.2s ease-in-out both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+/* Players who prefer less motion get no animations */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in,
+  .bg-fade-in,
+  .dialog-hint {
+    animation: none;
+  }
+}

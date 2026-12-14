@@ -1,0 +1,73 @@
+.dialog-line {
+  margin: 0 0 22px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.3;
+  color: #fff;
+  white-space: pre-line; /* keeps line breaks from the script */
+}
+
+/* New lines rise and fade in */
+.line-in {
+  animation: lineIn 0.55s var(--ease) both;
+}
+
+@keyframes lineIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.dialog-line--narration,
+.dialog-line--action {
+  text-align: center;
+  padding: 0 6px;
+}
+
+/* Something you did by clicking an object */
+.dialog-line--action {
+  color: var(--ui-khaki);
+}
+
+/* Spoken lines */
+.dialog-line--speech {
+  text-align: left;
+  padding-right: 18%;
+}
+
+.dialog-line--speech.is-you {
+  text-align: right;
+  padding: 0 0 0 18%;
+}
+
+.dialog-line--speech p {
+  margin: 0;
+}
+
+.dialog-speaker {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--ui-muted);
+}
+
+/* The decision you made */
+.dialog-line--choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--font-title);
+  font-size: 20px;
+  color: var(--ui-red);
+}
+
+.choice-diamond {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--ui-red);
+  transform: rotate(45deg);
+}

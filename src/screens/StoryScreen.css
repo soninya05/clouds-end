@@ -1,0 +1,23 @@
+.story-screen {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  height: 100vh;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* The stage: between the side bar and the dialog panel, cut to the
+   same shape as the background. The ring sits in its center. */
+.story-stage {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--sidebar-w);
+  right: var(--panel-w);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  clip-path: url(#stage-shape);
+}

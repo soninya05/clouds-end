@@ -1,0 +1,81 @@
+/* Covers the stage (not the dialog panel) so the note sits over the ring */
+.info-popup-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(25, 43, 33, 0.35);
+  cursor: default;
+  animation: fadeIn 0.35s ease both;
+}
+
+.info-popup {
+  position: relative;
+  width: min(420px, 74%);
+  padding: 30px 32px 24px;
+  background: var(--ui-ink);
+  border: 1.5px solid var(--ui-red);
+  color: #fff;
+  animation: lineIn 0.5s var(--ease) both;
+}
+
+/* Diamonds on the corners */
+.info-popup::before,
+.info-popup::after,
+.info-popup-close::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--ui-red);
+  transform: rotate(45deg);
+}
+
+.info-popup::before {
+  top: -6px;
+  left: -6px;
+}
+
+.info-popup::after {
+  bottom: -6px;
+  right: -6px;
+}
+
+.info-popup-label {
+  margin: 0 0 14px;
+  font-family: var(--font-title);
+  font-size: 20px;
+  color: var(--ui-red);
+}
+
+.info-popup-text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.info-popup-close {
+  position: relative;
+  display: block;
+  margin: 22px 0 0 auto;
+  padding: 4px 12px;
+  font-family: var(--font-title);
+  font-size: 18px;
+  color: var(--ui-red);
+  border: 1.5px solid var(--ui-red);
+  transition: background 0.3s var(--ease);
+}
+
+.info-popup-close::before {
+  display: none;
+}
+
+.info-popup-close:hover,
+.info-popup-close:focus-visible {
+  background: #dcdcdc;
+  border-color: #dcdcdc;
+  outline: none;
+}

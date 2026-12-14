@@ -1,0 +1,20 @@
+.character-figure-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Ring spires: gray in the story, as in the design */
+.character-figure-ring line {
+  stroke: rgba(251, 246, 236, 0.75);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke; /* stays a fine line at any size */
+  stroke-linecap: round;
+}
+
+.character-figure-placeholder text {
+  font-family: var(--font-body);
+  font-size: 34px;
+  fill: rgba(20, 18, 16, 0.8);
+  text-anchor: middle;
+}

@@ -1,0 +1,104 @@
+/* Sits over the center of the ring */
+.interact-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  align-content: center;
+  gap: 34px 40px;
+  padding: 0 16%;
+  pointer-events: none;
+}
+
+.interact-layer > * {
+  pointer-events: auto;
+}
+
+.interact-object {
+  width: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: lineIn 0.55s var(--ease) both;
+  transition: opacity 0.4s ease;
+}
+
+/* ----- Diamond marker ----- */
+.interact-marker {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  background: #fff;
+  border-radius: 6px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.interact-marker-core {
+  position: absolute;
+  inset: 31%;
+  background: var(--ui-red);
+  border-radius: 3px;
+  transition: inset 0.4s var(--ease);
+}
+
+/* soft pulse so objects read as clickable */
+.interact-object:not(.is-done) .interact-marker {
+  animation: markerPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes markerPulse {
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 255, 255, 0);
+  }
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.35);
+  }
+}
+
+/* ----- Label card (cut corners) ----- */
+.interact-label {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  background: #fff;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: center;
+  color: #6b3a36;
+  transition: transform 0.4s var(--ease);
+}
+
+/* ----- Hover: red fills the diamond ----- */
+.interact-object:hover:not(:disabled) .interact-marker,
+.interact-object:focus-visible .interact-marker {
+  transform: rotate(45deg) scale(1.1);
+  animation: none;
+}
+
+.interact-object:hover:not(:disabled) .interact-marker-core,
+.interact-object:focus-visible .interact-marker-core {
+  inset: 5%;
+}
+
+.interact-object:hover:not(:disabled) .interact-label {
+  transform: translateY(2px);
+}
+
+.interact-object:focus-visible {
+  outline: none;
+}
+
+/* ----- Already clicked ----- */
+.interact-object.is-done {
+  opacity: 0.4;
+  cursor: default;
+}
